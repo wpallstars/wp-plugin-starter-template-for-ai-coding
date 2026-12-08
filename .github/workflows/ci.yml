@@ -109,7 +109,7 @@ jobs:
 
       # The js and hooks checks run Node; a self-hosted runner (CI_RUNNER)
       # may have none (DEVELOPMENT.md → Self-hosted runners).
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
 
@@ -118,7 +118,7 @@ jobs:
 
       # Plugins with a JavaScript build only (DEVELOPMENT.md → JavaScript
       # builds): types and lint, then a fresh build must match assets/build/.
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: hashFiles('package-lock.json') != ''
         with:
           node-version: lts/*
@@ -199,7 +199,7 @@ jobs:
 
       # Node runs the pinned minifier (scripts/build-release.sh), which
       # Preflight and the build run. A CI_RUNNER image may not have it.
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
 
@@ -277,7 +277,7 @@ jobs:
           persist-credentials: false
 
       # The smoke test builds the zip, which runs the minifier on Node.
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
 
@@ -342,7 +342,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
 
