@@ -416,7 +416,7 @@ use_local_zip() {
 	unzip -qq -o "$copy" "$SLUG/$SLUG.php" -d "$xdir" || die "cannot extract $SLUG/$SLUG.php from $ZIP_FILE"
 	[[ -f "$xdir/$SLUG/$SLUG.php" ]] || die "cannot extract $SLUG/$SLUG.php from $ZIP_FILE"
 	header="$(head -c 8192 "$xdir/$SLUG/$SLUG.php" | tr -d '\r' |
-		sed -nE 's/^[[:space:]/*#@]*Version:[[:space:]]*([^[:space:]]*)[[:space:]]*$/\1/p' | head -n 1)"
+		sed -nE '/^[[:space:]*]*Version:/{s/^[[:space:]*]*Version:[[:space:]]*([^[:space:]]*)[[:space:]]*$/\1/p;q;}')"
 	[[ "$header" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || die "$SLUG/$SLUG.php in $ZIP_FILE has no numeric X.Y.Z Version: header (found '$header')"
 	VERSION="$header"
 	TAG="v$VERSION"
