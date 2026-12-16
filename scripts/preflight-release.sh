@@ -484,7 +484,7 @@ check_wporg_assets() {
 	fi
 	# The View details banner (words clear of WordPress's name box), when
 	# banner.svg has that layout.
-	if git show "$sha:.wordpress-org/banner.svg" 2>/dev/null | grep -q '<g id="words-details"'; then
+	if grep -q '<g id="words-details"' < <(git show "$sha:.wordpress-org/banner.svg" 2>/dev/null); then
 		if git cat-file -e "$sha:admin/images/banner-details.svg" 2>/dev/null; then
 			ok "admin/images/banner-details.svg (View details banner)"
 		else
