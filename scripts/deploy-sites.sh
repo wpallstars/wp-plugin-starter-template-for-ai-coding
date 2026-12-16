@@ -698,7 +698,7 @@ prune() {
 	if [ -d .lock ]; then echo "skipped: another deploy holds the lock"; return 0; fi
 	for d in v*-*Z; do
 		[ -d "$d" ] && [ ! -L "$d" ] || continue
-		printf "%s\n" "$d" | grep -Eq "^v[0-9]+\.[0-9]+\.[0-9]+-[0-9]{8}T[0-9]{6}Z$" || continue
+		grep -Eq "^v[0-9]+\.[0-9]+\.[0-9]+-[0-9]{8}T[0-9]{6}Z$" <<<"$d" || continue
 		runs="$runs$d
 "
 	done
@@ -706,7 +706,7 @@ prune() {
 	tags="$(printf "%s" "$runs" | sed "s/-[0-9]*T[0-9]*Z$//" | sort -u | sort -t. -k1.2,1nr -k2,2nr -k3,3nr | head -n "$keep")"
 	for d in $(printf "%s" "$runs"); do
 		[ "$d" != "$current" ] || continue
-		printf "%s\n" "$tags" | grep -qxF "${d%-*}" && continue
+		grep -qxF "${d%-*}" <<<"$tags" && continue
 		[ -z "$(find "$d" -mmin -120 2>/dev/null | head -n 1)" ] || continue
 		size="$(du -sk "$d" 2>/dev/null | cut -f1)"
 		if rm -rf "$d"; then
